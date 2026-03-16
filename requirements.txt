@@ -1,0 +1,10 @@
+streamlit>=1.40
+litellm>=1.50
+pylatexenc>=2.10
+pyoverleaf>=0.1.7
+matplotlib>=3.8
+seaborn>=0.13
+Pillow>=10.0
+pymupdf>=1.24
+diff-match-patch>=20230430
+requests>=2.31
