@@ -1,9 +1,9 @@
 name: Build Pelican-Unify Research Report
 
 on:
-  push:
+  pull_request:
     branches:
-      - chatgpt/pelican-unify-doc-20260819
+      - main
     paths:
       - 'tools/build_pelican_unify_report.py'
       - '.github/workflows/pelican-unify-report.yml'
