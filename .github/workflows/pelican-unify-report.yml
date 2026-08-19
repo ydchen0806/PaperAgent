@@ -1,0 +1,45 @@
+name: Build Pelican-Unify Research Report
+
+on:
+  push:
+    branches:
+      - chatgpt/pelican-unify-doc-20260819
+    paths:
+      - 'tools/build_pelican_unify_report.py'
+      - '.github/workflows/pelican-unify-report.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests pillow python-docx pymupdf
+      - name: Build report with embedded original figures
+        run: python tools/build_pelican_unify_report.py
+      - name: Inspect artifact
+        run: |
+          ls -lh artifact
+          python - <<'PY'
+          from zipfile import ZipFile
+          p='artifact/Pelican_Unify_3.0_Original_Paper_Figures_Research_Plan_v3.docx'
+          with ZipFile(p) as z:
+              imgs=[x for x in z.namelist() if x.startswith('word/media/')]
+              print('embedded images:',len(imgs))
+              print('\n'.join(imgs))
+          PY
+      - name: Upload Word artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pelican-unify-original-paper-figures-report
+          path: artifact/Pelican_Unify_3.0_Original_Paper_Figures_Research_Plan_v3.docx
+          if-no-files-found: error
+          retention-days: 3
